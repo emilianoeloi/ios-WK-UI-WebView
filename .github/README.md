@@ -32,6 +32,7 @@ Skills do projeto:
 - `legacy-webview-analysis`
 - `legacy-webview-implementation`
 - `webview-legacy-reference`
+- `update-apple-webview-landscape`
 - `concise-output`
 
 ## Como usar
