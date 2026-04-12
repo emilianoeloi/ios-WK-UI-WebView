@@ -1,128 +1,162 @@
 # ios-WK-UI-WebView
 
-Repositorio open source de referencia sobre Skills para WebView legado na Apple.
+Open-source reference repository for Apple WebView skills.
 
-Este projeto combina duas coisas:
+This repository is designed for teams and maintainers who need practical guidance to work with legacy and modern WebView behavior on Apple platforms.
 
-- uma base Objective-C real com WKWebView, UIWebView fallback e bridge ObjC-JS
-- um hub de Skills reutilizaveis para estudar, manter e migrar fluxos WebView com baixo risco
+## Who This Is For
 
-## Novo objetivo do repositorio
+- Engineers maintaining Objective-C apps with WebView flows
+- Teams migrating UIWebView-era behavior to safer WKWebView patterns
+- AI-assisted development workflows that require reusable WebView skills
+- Developers who need historical context plus modern policy updates
 
-Transformar conhecimento de legado em conhecimento reutilizavel.
+## Project Goal
 
-Aqui, legado e tratado de forma positiva: estabilidade, contexto historico, rastreabilidade e aprendizado tecnico para manutencao moderna.
+Turn hard-earned legacy WebView knowledge into reusable, structured skills.
 
-## O que voce encontra aqui
+Legacy is treated as a positive engineering asset here: stable behavior, historical context, and migration-aware decision making.
 
-1. Codigo legado funcional para estudo de comportamento WebView.
-2. Skills especializadas para analise, implementacao e referencia.
-3. Referencias historicas e praticas sobre UIWebView, WKWebView e bridge.
-4. Padroes de colaboracao para times usando agentes de IA.
+## What Is Inside
 
-## Skills Hub (WebView)
+1. Real Objective-C codebase using WKWebView, UIWebView fallback, and ObjC-JS bridge patterns.
+2. Skill packs for analysis, implementation, and long-term maintenance.
+3. References that explain behavior, risk boundaries, and migration strategy.
+4. Repository-level AI guidance for Copilot and other coding agents.
 
-Skill principal:
+## Skills
+
+### Main Skill
 
 - .github/skills/webview-legacy-reference/SKILL.md
 
-Referencias da skill:
+References:
 
 - .github/skills/webview-legacy-reference/references/uiwebview.md
 - .github/skills/webview-legacy-reference/references/wkwebview.md
 - .github/skills/webview-legacy-reference/references/webview-javascript-bridge.md
 - .github/skills/webview-legacy-reference/references/migration-playbook.md
 
-Skills operacionais do repositorio:
+### Operational Skills
 
 - .github/skills/legacy-webview-analysis/SKILL.md
 - .github/skills/legacy-webview-implementation/SKILL.md
+- .github/skills/update-apple-webview-landscape/SKILL.md
 - .github/skills/concise-output/SKILL.md
 
-## Como usar as Skills neste repositorio
+## How To Use The Skills
 
-Fluxo recomendado:
+Recommended workflow:
 
-1. Comece por `webview-legacy-reference` para contexto historico e decisao tecnica.
-2. Use `legacy-webview-analysis` para mapear risco em delegate, KVO, fallback e bridge.
-3. Use `legacy-webview-implementation` para patch minimo e validacao incremental.
-4. Atualize referencias quando aprender algo novo e recorrente.
+1. Use `webview-legacy-reference` for historical and architectural context.
+2. Use `legacy-webview-analysis` to map delegate/KVO/bridge risk before edits.
+3. Use `legacy-webview-implementation` for minimal patches and safe validation.
+4. Use `update-apple-webview-landscape` when Apple/WebKit policies or APIs change.
 
-## Compatibilidade com coding agents
+## What Is New In Apple WebView Landscape
+
+### Alternative Browser Engines (official Apple policy)
+
+Apple now provides a path for alternative browser engines on iOS/iPadOS, but this is not universal by default.
+
+Important boundaries:
+
+- scoped to apps distributed in the EU
+- requires specific entitlements and approval process
+- includes strict security/privacy and update obligations
+
+Reference:
+
+- https://developer.apple.com/support/alternative-browser-engines/
+
+### WKWebView Keeps Evolving
+
+WKWebView remains the standard embedded WebView API and continues to gain capabilities (navigation, JS execution surfaces, inspection, media controls, content capture, and other modern APIs).
+
+References:
+
+- https://developer.apple.com/documentation/webkit/wkwebview
+- https://webkit.org/blog/
+
+## Compatibility With AI Coding Tools
 
 ### GitHub Copilot
 
-- instrucoes globais: .github/copilot-instructions.md
-- instrucoes por caminho: .github/instructions/*.instructions.md
-- agentes do repositorio: AGENTS.md
+- repository instructions: .github/copilot-instructions.md
+- path-scoped instructions: .github/instructions/*.instructions.md
+- agent-level instructions: AGENTS.md
 
 ### OpenAI Codex
 
-- padrao de instrucoes com AGENTS.md
-- suporte a skills, subagents e MCP
+- compatible with AGENTS.md-based repository guidance
+- compatible with skills/subagents workflows
 
 ### Claude Code
 
-- usa CLAUDE.md para instrucoes persistentes
-- pode importar AGENTS.md para evitar duplicacao
+- can use CLAUDE.md for persistent context
+- can import AGENTS.md to avoid duplicated instructions
 
 ### Google Gemini CLI
 
-- usa GEMINI.md para contexto hierarquico
-- suporta comandos reutilizaveis em .gemini/commands/
+- can use GEMINI.md hierarchical context
+- can use .gemini/commands for reusable workflows
 
-## Boas praticas de Skills
+## Skill Authoring Best Practices
 
-1. Uma skill por objetivo claro.
-2. Regras especificas, curtas e verificaveis.
-3. Separar regra global de regra path-specific.
-4. Registrar invariantes criticas de contrato.
-5. Priorizar mudancas pequenas e reversiveis.
-6. Evoluir skills a partir de erros reais repetidos.
+1. Keep one clear objective per skill.
+2. Write concrete, testable instructions.
+3. Separate global guidance from path-scoped guidance.
+4. Document contract invariants explicitly.
+5. Prefer incremental and reversible changes.
+6. Update skills from real repeated maintenance failures.
 
-## Base tecnica do projeto (Objective-C)
+## Technical Base (Objective-C)
 
 ### Stack
 
 - Objective-C
 - UIKit
 - WebKit (WKWebView)
-- UIWebView (legado)
+- UIWebView (legacy)
 - WebViewJavascriptBridge / WKWebViewJavascriptBridge
 
-### Estrutura principal
+### Key Paths
 
-- ios-WK-UI-Webview/: codigo da aplicacao
-- ios-WK-UI-Webview/ViewControllers/: fluxos WK, UI fallback e provider
-- ios-WK-UI-Webview/WebViewJavascriptBridge*.{h,m}: bridge ObjC-JS
-- ios-WK-UI-Webview/WebViewJavascriptBridge.js.txt: contraparte JS do protocolo
-- ios-WK-UI-Webview/Constants.h: constantes centralizadas
-- ios-WK-UI-WebviewTests/: testes unitarios
-- ios-WK-UI-WebviewUITests/: testes de UI
+- ios-WK-UI-Webview/: application source
+- ios-WK-UI-Webview/ViewControllers/: WK flow, UI fallback, provider layer
+- ios-WK-UI-Webview/WebViewJavascriptBridge*.{h,m}: bridge internals
+- ios-WK-UI-Webview/WebViewJavascriptBridge.js.txt: JS bridge counterpart
+- ios-WK-UI-Webview/Constants.h: centralized constants
 
-### Invariantes de compatibilidade
+### Contract Invariants
 
-- scheme do bridge: wvjbscheme
+- bridge scheme: wvjbscheme
 - queue host: __WVJB_QUEUE_MESSAGE__
-- handlers e payloads devem manter compatibilidade quando possivel
+- handler names and payload format should remain compatible whenever possible
 
-## Como executar
+## Run Locally
 
-1. Abra ios-WK-UI-Webview.xcodeproj no Xcode.
-2. Selecione simulador iOS compativel.
-3. Execute Build and Run.
-4. Valide navegacao, callbacks e logs de bridge.
+1. Open ios-WK-UI-Webview.xcodeproj in Xcode.
+2. Select a compatible iOS simulator.
+3. Build and run.
+4. Validate navigation, delegate callbacks, and bridge behavior.
 
-## Governanca open source
+## Open Source Governance
 
-- contribuicao: CONTRIBUTING.md
-- codigo de conduta: CODE_OF_CONDUCT.md
-- seguranca: SECURITY.md
-- suporte: SUPPORT.md
+- contributing: CONTRIBUTING.md
+- code of conduct: CODE_OF_CONDUCT.md
+- security: SECURITY.md
+- support: SUPPORT.md
 - changelog: CHANGELOG.md
-- template de PR: .github/pull_request_template.md
+- PR template: .github/pull_request_template.md
 
-## Referencias oficiais
+## Official References
+
+### Apple and WebKit
+
+- https://developer.apple.com/documentation/webkit/wkwebview
+- https://developer.apple.com/support/alternative-browser-engines/
+- https://webkit.org/blog/
 
 ### GitHub Copilot
 
@@ -146,6 +180,6 @@ Fluxo recomendado:
 - https://www.geminicli.com/docs/cli/custom-commands
 - https://www.geminicli.com/docs/cli/skills
 
-## Licenca
+## License
 
-MIT. Veja LICENSE.
+MIT. See LICENSE.
