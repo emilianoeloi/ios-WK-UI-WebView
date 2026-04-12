@@ -1,185 +1,152 @@
-# ios-WK-UI-WebView
+# Apple WebView Legacy Skills
 
-Open-source reference repository for Apple WebView skills.
+Practical skill repository for Apple WebView legacy and migration workflows.
 
-This repository is designed for teams and maintainers who need practical guidance to work with legacy and modern WebView behavior on Apple platforms.
+This project packages battle-tested WebView guidance into reusable AI skills for teams maintaining or modernizing Objective-C iOS codebases.
 
 ## Who This Is For
 
-- Engineers maintaining Objective-C apps with WebView flows
-- Teams migrating UIWebView-era behavior to safer WKWebView patterns
-- AI-assisted development workflows that require reusable WebView skills
-- Developers who need historical context plus modern policy updates
+- Teams maintaining legacy iOS apps with embedded web flows
+- Engineers migrating from UIWebView-era behavior to WKWebView-safe patterns
+- Developers using GitHub Copilot, Codex, Claude Code, or Gemini with project-level skills
+- Reviewers who need explicit bridge, delegate, and compatibility checklists
 
-## Project Goal
+## Why This Repository Exists
 
-Turn hard-earned legacy WebView knowledge into reusable, structured skills.
+Legacy WebView knowledge is often tribal and fragile.
 
-Legacy is treated as a positive engineering asset here: stable behavior, historical context, and migration-aware decision making.
+This repository turns that knowledge into reusable skill artifacts:
 
-## What Is Inside
+- clear instructions
+- scoped references
+- migration playbooks
+- agent-ready workflow rules
 
-1. Real Objective-C codebase using WKWebView, UIWebView fallback, and ObjC-JS bridge patterns.
-2. Skill packs for analysis, implementation, and long-term maintenance.
-3. References that explain behavior, risk boundaries, and migration strategy.
-4. Repository-level AI guidance for Copilot and other coding agents.
+## How To Use This Skill Set
 
-## Skills
+1. Start with the reference skill for context and decision boundaries.
+2. Run analysis skill before making behavior changes.
+3. Apply implementation skill for minimal-risk patches.
+4. Refresh policy/platform assumptions with the update skill.
 
-### Main Skill
+Recommended first prompt:
 
-- .github/skills/webview-legacy-reference/SKILL.md
+"Use webview-legacy-reference and legacy-webview-analysis to map risk before any code edits."
 
-References:
+## What Is Included
 
-- .github/skills/webview-legacy-reference/references/uiwebview.md
-- .github/skills/webview-legacy-reference/references/wkwebview.md
-- .github/skills/webview-legacy-reference/references/webview-javascript-bridge.md
-- .github/skills/webview-legacy-reference/references/migration-playbook.md
+### Core Skills
 
-### Operational Skills
+- `.github/skills/webview-legacy-reference/SKILL.md`
+- `.github/skills/legacy-webview-analysis/SKILL.md`
+- `.github/skills/legacy-webview-implementation/SKILL.md`
+- `.github/skills/update-apple-webview-landscape/SKILL.md`
+- `.github/skills/concise-output/SKILL.md`
 
-- .github/skills/legacy-webview-analysis/SKILL.md
-- .github/skills/legacy-webview-implementation/SKILL.md
-- .github/skills/update-apple-webview-landscape/SKILL.md
-- .github/skills/concise-output/SKILL.md
+### WebView Reference Files
 
-## How To Use The Skills
+- `.github/skills/webview-legacy-reference/references/uiwebview.md`
+- `.github/skills/webview-legacy-reference/references/wkwebview.md`
+- `.github/skills/webview-legacy-reference/references/webview-javascript-bridge.md`
+- `.github/skills/webview-legacy-reference/references/migration-playbook.md`
 
-Recommended workflow:
+### Apple/WebKit Update Tracking
 
-1. Use `webview-legacy-reference` for historical and architectural context.
-2. Use `legacy-webview-analysis` to map delegate/KVO/bridge risk before edits.
-3. Use `legacy-webview-implementation` for minimal patches and safe validation.
-4. Use `update-apple-webview-landscape` when Apple/WebKit policies or APIs change.
+- `.github/skills/update-apple-webview-landscape/references/apple-alternative-browser-engines-eu.md`
+- `.github/skills/update-apple-webview-landscape/references/wkwebview-modern-capabilities.md`
+- `.github/skills/update-apple-webview-landscape/references/webkit-release-monitor.md`
 
-## What Is New In Apple WebView Landscape
+## Skill Structure
 
-### Alternative Browser Engines (official Apple policy)
-
-Apple now provides a path for alternative browser engines on iOS/iPadOS, but this is not universal by default.
-
-Important boundaries:
-
-- scoped to apps distributed in the EU
-- requires specific entitlements and approval process
-- includes strict security/privacy and update obligations
-
-Reference:
-
-- https://developer.apple.com/support/alternative-browser-engines/
-
-### WKWebView Keeps Evolving
-
-WKWebView remains the standard embedded WebView API and continues to gain capabilities (navigation, JS execution surfaces, inspection, media controls, content capture, and other modern APIs).
-
-References:
-
-- https://developer.apple.com/documentation/webkit/wkwebview
-- https://webkit.org/blog/
+```text
+.github/
+	skills/
+		webview-legacy-reference/
+			SKILL.md
+			references/
+				uiwebview.md
+				wkwebview.md
+				webview-javascript-bridge.md
+				migration-playbook.md
+		legacy-webview-analysis/
+			SKILL.md
+		legacy-webview-implementation/
+			SKILL.md
+		update-apple-webview-landscape/
+			SKILL.md
+			references/
+				apple-alternative-browser-engines-eu.md
+				wkwebview-modern-capabilities.md
+				webkit-release-monitor.md
+```
 
 ## Compatibility With AI Coding Tools
 
 ### GitHub Copilot
 
-- repository instructions: .github/copilot-instructions.md
-- path-scoped instructions: .github/instructions/*.instructions.md
-- agent-level instructions: AGENTS.md
+- repo instructions: `.github/copilot-instructions.md`
+- path-scoped rules: `.github/instructions/*.instructions.md`
+- agent registry: `AGENTS.md`
 
 ### OpenAI Codex
 
-- compatible with AGENTS.md-based repository guidance
+- compatible with AGENTS.md-style repository guidance
 - compatible with skills/subagents workflows
 
 ### Claude Code
 
-- can use CLAUDE.md for persistent context
-- can import AGENTS.md to avoid duplicated instructions
+- can import `AGENTS.md` into `CLAUDE.md`
+- supports path-scoped rules and persistent memory workflows
 
-### Google Gemini CLI
+### Gemini CLI
 
-- can use GEMINI.md hierarchical context
-- can use .gemini/commands for reusable workflows
+- compatible with `GEMINI.md` context hierarchy
+- supports reusable command flows in `.gemini/commands/`
 
-## Skill Authoring Best Practices
+## Apple WebView Notes (Important Scope)
 
-1. Keep one clear objective per skill.
-2. Write concrete, testable instructions.
-3. Separate global guidance from path-scoped guidance.
-4. Document contract invariants explicitly.
-5. Prefer incremental and reversible changes.
-6. Update skills from real repeated maintenance failures.
+Apple introduced entitlement-based support for alternative browser engines in the EU.
 
-## Technical Base (Objective-C)
+This is a policy path with constraints, not a universal replacement of WKWebView across all regions/apps.
 
-### Stack
+Reference:
 
-- Objective-C
-- UIKit
-- WebKit (WKWebView)
-- UIWebView (legacy)
-- WebViewJavascriptBridge / WKWebViewJavascriptBridge
+- https://developer.apple.com/support/alternative-browser-engines/
 
-### Key Paths
+## Repository Tech Context
 
-- ios-WK-UI-Webview/: application source
-- ios-WK-UI-Webview/ViewControllers/: WK flow, UI fallback, provider layer
-- ios-WK-UI-Webview/WebViewJavascriptBridge*.{h,m}: bridge internals
-- ios-WK-UI-Webview/WebViewJavascriptBridge.js.txt: JS bridge counterpart
-- ios-WK-UI-Webview/Constants.h: centralized constants
+- Objective-C + UIKit
+- WKWebView + UIWebView fallback legacy patterns
+- ObjC-JS bridge contract (`wvjbscheme`, `__WVJB_QUEUE_MESSAGE__`)
+- Real project structure under `ios-WK-UI-Webview/`
 
-### Contract Invariants
+## Contributing
 
-- bridge scheme: wvjbscheme
-- queue host: __WVJB_QUEUE_MESSAGE__
-- handler names and payload format should remain compatible whenever possible
+Contributions are welcome.
 
-## Run Locally
-
-1. Open ios-WK-UI-Webview.xcodeproj in Xcode.
-2. Select a compatible iOS simulator.
-3. Build and run.
-4. Validate navigation, delegate callbacks, and bridge behavior.
+- Read `CONTRIBUTING.md`
+- Keep changes small and verifiable
+- Preserve bridge and navigation compatibility unless migration scope is explicit
+- Add or update reference files when introducing new behavior guidance
 
 ## Open Source Governance
 
-- contributing: CONTRIBUTING.md
-- code of conduct: CODE_OF_CONDUCT.md
-- security: SECURITY.md
-- support: SUPPORT.md
-- changelog: CHANGELOG.md
-- PR template: .github/pull_request_template.md
+- Code of conduct: `CODE_OF_CONDUCT.md`
+- Security: `SECURITY.md`
+- Support: `SUPPORT.md`
+- Changelog: `CHANGELOG.md`
+- PR template: `.github/pull_request_template.md`
 
 ## Official References
 
-### Apple and WebKit
-
-- https://developer.apple.com/documentation/webkit/wkwebview
-- https://developer.apple.com/support/alternative-browser-engines/
-- https://webkit.org/blog/
-
-### GitHub Copilot
-
-- https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
-
-### OpenAI Codex
-
-- https://developers.openai.com/codex
-- https://developers.openai.com/codex/guides/agents-md
-- https://developers.openai.com/codex/skills
-
-### Claude Code
-
-- https://code.claude.com/docs/en/overview
-- https://code.claude.com/docs/en/memory
-- https://code.claude.com/docs/en/skills
-
-### Google Gemini CLI
-
-- https://www.geminicli.com/docs/cli/gemini-md
-- https://www.geminicli.com/docs/cli/custom-commands
-- https://www.geminicli.com/docs/cli/skills
+- Apple WKWebView docs: https://developer.apple.com/documentation/webkit/wkwebview
+- Apple alternative engines policy: https://developer.apple.com/support/alternative-browser-engines/
+- WebKit updates: https://webkit.org/blog/
+- GitHub Copilot custom instructions: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+- OpenAI Codex skills: https://developers.openai.com/codex/skills
+- Claude Code memory/instructions: https://code.claude.com/docs/en/memory
+- Gemini CLI context files: https://www.geminicli.com/docs/cli/gemini-md
 
 ## License
 
-MIT. See LICENSE.
+MIT. See `LICENSE`.
