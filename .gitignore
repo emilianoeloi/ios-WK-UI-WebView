@@ -1,6 +1,7 @@
 # Xcode
 #
 build/
+.DS_Store
 *.pbxuser
 !default.pbxuser
 *.mode1v3
@@ -24,3 +25,11 @@ DerivedData
 # http://guides.cocoapods.org/using/using-cocoapods.html#should-i-ignore-the-pods-directory-in-source-control
 #
 #Pods/
+
+# GitHub Configuration
+# NOTA: .github/ DEVE ser versionado no git!
+# .github/
+
+# VS Code Configuration
+# NOTA: .vscode/mcp.json DEVE ser versionado no git!
+# .vscode/mcp.json
