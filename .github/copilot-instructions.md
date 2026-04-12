@@ -47,3 +47,5 @@ Rules:
 - Keep explanations practical and code-linked
 
 For maximum token compression, load `skills/concise-output/SKILL.md`.
+
+When the request is educational/historical or asks for best practices around Apple WebView, load `skills/webview-legacy-reference/SKILL.md`.

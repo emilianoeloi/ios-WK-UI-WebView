@@ -1,126 +1,151 @@
 # ios-WK-UI-WebView
 
-Projeto iOS legado (Objective-C) para estudo e manutencao de fluxo WebView com:
+Repositorio open source de referencia sobre Skills para WebView legado na Apple.
 
-- caminho primario em WKWebView
-- fallback em UIWebView (contexto historico)
-- comunicacao ObjC <-> JavaScript usando WebViewJavascriptBridge
+Este projeto combina duas coisas:
 
-## Objetivo
+- uma base Objective-C real com WKWebView, UIWebView fallback e bridge ObjC-JS
+- um hub de Skills reutilizaveis para estudar, manter e migrar fluxos WebView com baixo risco
 
-Este repositorio existe para demonstrar, comparar e manter comportamentos de navegacao WebView que eram comuns em apps iOS da epoca iOS 8/9, incluindo:
+## Novo objetivo do repositorio
 
-- ciclo de vida de carregamento
-- delegacao de navegacao
-- redirecionamentos especificos (ex.: fluxo Facebook)
-- handshake e fila do bridge JavaScript
+Transformar conhecimento de legado em conhecimento reutilizavel.
 
-## Stack
+Aqui, legado e tratado de forma positiva: estabilidade, contexto historico, rastreabilidade e aprendizado tecnico para manutencao moderna.
+
+## O que voce encontra aqui
+
+1. Codigo legado funcional para estudo de comportamento WebView.
+2. Skills especializadas para analise, implementacao e referencia.
+3. Referencias historicas e praticas sobre UIWebView, WKWebView e bridge.
+4. Padroes de colaboracao para times usando agentes de IA.
+
+## Skills Hub (WebView)
+
+Skill principal:
+
+- .github/skills/webview-legacy-reference/SKILL.md
+
+Referencias da skill:
+
+- .github/skills/webview-legacy-reference/references/uiwebview.md
+- .github/skills/webview-legacy-reference/references/wkwebview.md
+- .github/skills/webview-legacy-reference/references/webview-javascript-bridge.md
+- .github/skills/webview-legacy-reference/references/migration-playbook.md
+
+Skills operacionais do repositorio:
+
+- .github/skills/legacy-webview-analysis/SKILL.md
+- .github/skills/legacy-webview-implementation/SKILL.md
+- .github/skills/concise-output/SKILL.md
+
+## Como usar as Skills neste repositorio
+
+Fluxo recomendado:
+
+1. Comece por `webview-legacy-reference` para contexto historico e decisao tecnica.
+2. Use `legacy-webview-analysis` para mapear risco em delegate, KVO, fallback e bridge.
+3. Use `legacy-webview-implementation` para patch minimo e validacao incremental.
+4. Atualize referencias quando aprender algo novo e recorrente.
+
+## Compatibilidade com coding agents
+
+### GitHub Copilot
+
+- instrucoes globais: .github/copilot-instructions.md
+- instrucoes por caminho: .github/instructions/*.instructions.md
+- agentes do repositorio: AGENTS.md
+
+### OpenAI Codex
+
+- padrao de instrucoes com AGENTS.md
+- suporte a skills, subagents e MCP
+
+### Claude Code
+
+- usa CLAUDE.md para instrucoes persistentes
+- pode importar AGENTS.md para evitar duplicacao
+
+### Google Gemini CLI
+
+- usa GEMINI.md para contexto hierarquico
+- suporta comandos reutilizaveis em .gemini/commands/
+
+## Boas praticas de Skills
+
+1. Uma skill por objetivo claro.
+2. Regras especificas, curtas e verificaveis.
+3. Separar regra global de regra path-specific.
+4. Registrar invariantes criticas de contrato.
+5. Priorizar mudancas pequenas e reversiveis.
+6. Evoluir skills a partir de erros reais repetidos.
+
+## Base tecnica do projeto (Objective-C)
+
+### Stack
 
 - Objective-C
 - UIKit
 - WebKit (WKWebView)
 - UIWebView (legado)
 - WebViewJavascriptBridge / WKWebViewJavascriptBridge
-- Xcode project (.xcodeproj)
 
-## Estrutura do projeto
+### Estrutura principal
 
-- ios-WK-UI-Webview/: codigo-fonte da aplicacao
-- ios-WK-UI-Webview/ViewControllers/: controladores WK, UI fallback e provider
+- ios-WK-UI-Webview/: codigo da aplicacao
+- ios-WK-UI-Webview/ViewControllers/: fluxos WK, UI fallback e provider
 - ios-WK-UI-Webview/WebViewJavascriptBridge*.{h,m}: bridge ObjC-JS
 - ios-WK-UI-Webview/WebViewJavascriptBridge.js.txt: contraparte JS do protocolo
-- ios-WK-UI-Webview/Constants.h: constantes centralizadas de URL/padroes
+- ios-WK-UI-Webview/Constants.h: constantes centralizadas
 - ios-WK-UI-WebviewTests/: testes unitarios
 - ios-WK-UI-WebviewUITests/: testes de UI
-- .github/: automacao e configuracao de colaboracao/Copilot
 
-## Fluxos principais
+### Invariantes de compatibilidade
 
-### 1) WKWebView
-
-Implementado em ViewControllers/WKWebViewViewController.m:
-
-- cria WKWebView com configuracao dedicada
-- observa loading, estimatedProgress e title
-- integra WKWebViewJavascriptBridge para handlers e callbacks
-- trata navegacao e casos de forward de URL
-
-### 2) UIWebView
-
-Implementado em ViewControllers/UIWebViewViewController.m:
-
-- carrega URL inicial
-- usa UIWebViewDelegate para decidir navegacao
-- contem logica legado para detectar fluxo de share/login Facebook
-
-### 3) Fallback dinamico
-
-Implementado em ViewControllers/FallbackViewController.m:
-
-- escolhe WKWebView quando disponivel
-- fallback para UIWebView em contexto legado
-- delega comportamento por protocolo comum de provider
-
-### 4) Bridge ObjC <-> JS
-
-Arquivos-chave:
-
-- WebViewJavascriptBridgeBase.h/.m
-- WebViewJavascriptBridge.h/.m
-- WKWebViewJavascriptBridge.h/.m
-- WebViewJavascriptBridge.js.txt
-
-Contrato importante:
-
-- esquema: wvjbscheme
-- host de fila: __WVJB_QUEUE_MESSAGE__
-- alteracoes nesses pontos exigem cuidado para nao quebrar compatibilidade
+- scheme do bridge: wvjbscheme
+- queue host: __WVJB_QUEUE_MESSAGE__
+- handlers e payloads devem manter compatibilidade quando possivel
 
 ## Como executar
 
 1. Abra ios-WK-UI-Webview.xcodeproj no Xcode.
-2. Selecione um simulador iOS compativel.
-3. Build and Run.
-4. Valide navegacao WebView e logs de bridge/delegate.
+2. Selecione simulador iOS compativel.
+3. Execute Build and Run.
+4. Valide navegacao, callbacks e logs de bridge.
 
-## Configuracao
+## Governanca open source
 
-- URL padrao e padroes de rota ficam em ios-WK-UI-Webview/Constants.h.
-- Evite hardcode de literais de URL fora desse arquivo.
+- contribuicao: CONTRIBUTING.md
+- codigo de conduta: CODE_OF_CONDUCT.md
+- seguranca: SECURITY.md
+- suporte: SUPPORT.md
+- changelog: CHANGELOG.md
+- template de PR: .github/pull_request_template.md
 
-## Diretrizes de contribuicao
+## Referencias oficiais
 
-- Mudancas devem ser pequenas e focadas.
-- Preservar semantica do bridge e do fallback legado.
-- Evitar refatoracoes amplas sem escopo aprovado.
-- Incluir justificativa de risco/regressao em alteracoes de navegacao/delegate/KVO.
+### GitHub Copilot
 
-Consulte:
+- https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
 
-- CONTRIBUTING.md
-- SECURITY.md
-- SUPPORT.md
-- .github/pull_request_template.md
+### OpenAI Codex
 
-## Community health
+- https://developers.openai.com/codex
+- https://developers.openai.com/codex/guides/agents-md
+- https://developers.openai.com/codex/skills
 
-- Codigo de conduta: CODE_OF_CONDUCT.md
-- Contribuicao: CONTRIBUTING.md
-- Seguranca: SECURITY.md
-- Suporte: SUPPORT.md
-- Changelog: CHANGELOG.md
+### Claude Code
 
-## Estado do projeto
+- https://code.claude.com/docs/en/overview
+- https://code.claude.com/docs/en/memory
+- https://code.claude.com/docs/en/skills
 
-Repositorio de estudo/manutencao de legado. Nao e um template de app moderno.
-Mudancas devem priorizar estabilidade e rastreabilidade de comportamento.
+### Google Gemini CLI
+
+- https://www.geminicli.com/docs/cli/gemini-md
+- https://www.geminicli.com/docs/cli/custom-commands
+- https://www.geminicli.com/docs/cli/skills
 
 ## Licenca
 
 MIT. Veja LICENSE.
-
-## Referencias tecnicas
-
-- https://github.com/marcuswestin/WebViewJavascriptBridge
-- https://developer.apple.com/documentation/webkit/wkwebview

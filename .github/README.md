@@ -31,6 +31,7 @@ Prompts reutilizaveis para:
 Skills do projeto:
 - `legacy-webview-analysis`
 - `legacy-webview-implementation`
+- `webview-legacy-reference`
 - `concise-output`
 
 ## Como usar
