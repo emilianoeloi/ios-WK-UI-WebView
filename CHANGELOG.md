@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and this project follows semantic intent
 ## [Unreleased]
 
 ### Added
+- OpenAI Codex and Google Antigravity skill discovery via `.codex/skills/` and `.agents/skills/` symlinks to `.github/skills/` (Cursor reads these directories too)
 - Plugin marketplace: repo is installable via `/plugin marketplace add emilianoeloi/ios-WK-UI-WebView` (plugin `webview-legacy-skills@apple-webview-legacy`, v1.0.0)
 - Claude Code skill discovery via `.claude/skills/` symlinks to `.github/skills/` (single source of truth preserved)
 - Verified canonical build command in `AGENTS.md` (deployment-target override required by Xcode 14.3+ after libarclite removal)
