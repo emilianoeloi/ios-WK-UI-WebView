@@ -32,7 +32,6 @@ Primary source of truth for scope is the root `README.md` and existing code unde
 ## Quality Baseline
 
 - Changes should compile in Objective-C context (no mixed-language assumptions).
-- The canonical build command (with the deployment-target override modern Xcode requires) lives in `AGENTS.md`.
 - Prefer focused unit tests when touching parsing, routing, or bridge message transformations.
 - Add comments only where behavior is subtle (navigation edge cases, bridge queue logic).
 - Keep naming stable and explicit for maintainability in an old codebase.

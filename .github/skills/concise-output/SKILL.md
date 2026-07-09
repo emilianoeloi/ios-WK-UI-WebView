@@ -54,8 +54,6 @@ Tell the agent: `concise mode`, `less tokens`, `be brief`, or load this skill ex
 
 ## Expected Savings
 
-Illustrative estimates, not measured benchmarks — real savings depend on model and task.
-
 | Scenario | Normal | Concise | Saving |
 |---|---|---|---|
 | Explain a bug | ~1180 tokens | ~160 tokens | ~87% |

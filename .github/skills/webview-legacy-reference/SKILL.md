@@ -36,7 +36,6 @@ Use this skill when requests involve:
 - Do not treat legacy as obsolete without context
 - Always highlight compatibility and risk management
 - Keep bridge protocol semantics explicit when cited
-- Ground historical and behavioral claims in the files under `references/`; if a claim is not covered there, mark it `not in references` and cite an official Apple/WebKit source instead of asserting it from memory
 
 ## Reference Index
 

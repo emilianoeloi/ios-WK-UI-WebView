@@ -1,48 +1,11 @@
-# AGENTS.md
+---
+name: iOS WebView Legacy Agents Registry
+description: Agent registry for maintaining and evolving the Objective-C WKWebView/UIWebView sample with JS bridge.
+---
 
-Legacy Objective-C iOS project (iOS 7/8 era) demonstrating WebView behavior: `WKWebView` with `UIWebView` fallback, plus an ObjC <-> JS bridge (`WebViewJavascriptBridge*`). The repository doubles as a skill set for Apple WebView legacy workflows.
+# Project Agents
 
-## Build
-
-Sources compile on current Xcode, but linking fails at the project's original deployment target (7.1) because `libarclite` was removed in Xcode 14.3+. Build with a command-line override — do not commit a deployment-target change just to make a build pass:
-
-```bash
-xcodebuild -project ios-WK-UI-Webview.xcodeproj \
-  -scheme ios-WK-UI-Webview \
-  -destination 'generic/platform=iOS Simulator' \
-  IPHONEOS_DEPLOYMENT_TARGET=12.0 build
-```
-
-Verified July 2026 against the iOS 26.5 simulator SDK. If the build cannot run in your environment, say so explicitly instead of claiming success.
-
-## Structure
-
-- `ios-WK-UI-Webview/ViewControllers/` — WK/UI controllers, fallback controller, `WIWebViewProvider`
-- `ios-WK-UI-Webview/WebViewJavascriptBridge*` — bridge protocol pair; `WebViewJavascriptBridge.js.txt` is the JS side of the contract
-- `ios-WK-UI-Webview/Constants.h` — centralized constants
-- `.github/skills/` — skill set (mirrored for Claude Code in `.claude/skills/`)
-
-## Conventions
-
-- Preserve Objective-C conventions already present in the project
-- Do not force SwiftUI migration unless explicitly requested
-- Keep bridge protocol constants and JS file contract stable (`wvjbscheme://__WVJB_QUEUE_MESSAGE__`)
-- Keep `Constants.h` values centralized; avoid scattering literals
-- Favor minimal changes and regression-safe updates in this legacy codebase
-
-## Skills
-
-Skills live in `.github/skills/` and are discovered by Claude Code through symlinks in `.claude/skills/`.
-
-| Skill | Use when |
-|---|---|
-| `webview-legacy-reference` | Historical context, best practices, migration strategy |
-| `legacy-webview-analysis` | Mapping runtime flow and risk before any code change |
-| `legacy-webview-implementation` | Applying a scoped Objective-C change (read -> gate -> implement -> validate) |
-| `update-apple-webview-landscape` | Refreshing Apple/WebKit landscape facts in the references |
-| `concise-output` | Compressing response prose without losing technical content |
-
-Analysis before implementation: for behavior changes, run `legacy-webview-analysis` first and use its safe patch checklist as the gate into `legacy-webview-implementation`.
+This repository is a legacy Objective-C iOS project focused on WebView behavior, fallback strategy, and JavaScript bridge integration.
 
 ## Available Agents
 
@@ -76,3 +39,10 @@ Need help with...?
 - Understanding old flow and side effects -> WebView Legacy Analyst
 - Fixing bridge messages or JS handshake -> JS Bridge Maintainer
 - Incremental modernization with low risk -> iOS WebView Modernizer
+
+## Notes
+
+- Preserve Objective-C conventions already present in the project
+- Do not force SwiftUI migration unless explicitly requested
+- Keep bridge protocol constants and JS file contract stable
+- Favor minimal changes and regression-safe updates in this legacy codebase

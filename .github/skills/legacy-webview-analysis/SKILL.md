@@ -1,6 +1,6 @@
 ---
 name: legacy-webview-analysis
-description: "Use when: analyzing Objective-C WebView legacy flows, fallback behavior, and bridge contracts before implementing changes. Read-only: produces a behavior map and a safe patch checklist, never code edits."
+description: "Use when: analyzing Objective-C WebView legacy flows, fallback behavior, and bridge contracts before implementing changes."
 ---
 
 # Legacy WebView Analysis
@@ -39,13 +39,5 @@ Use this skill to understand and document the real runtime behavior of the proje
 ## Rules
 
 - Always cite concrete files/symbols
-- Every technical claim must be verifiable in files read during this analysis
-- If the information does not exist in the code, write `not found` — do not fill gaps with assumptions
 - No rewrite proposals by default
 - No implementation in analysis-only tasks
-
-## Anti-example (do not produce)
-
-"The bridge probably uses `evaluateJavaScript` under the hood, so the change should be safe."
-
-Speculation without a citation. Either point to the exact call site in `WKWebViewJavascriptBridge.m` or write `not found`.
