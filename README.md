@@ -33,6 +33,19 @@ Recommended first prompt:
 
 "Use webview-legacy-reference and legacy-webview-analysis to map risk before any code edits."
 
+## Install as a Plugin (Claude Code)
+
+This repository is also a plugin marketplace. To use the skills in any project, without cloning:
+
+```text
+/plugin marketplace add emilianoeloi/ios-WK-UI-WebView
+/plugin install webview-legacy-skills@apple-webview-legacy
+```
+
+Plugin skills are namespaced, e.g. `/webview-legacy-skills:legacy-webview-analysis`. The plugin's `skills/` directory holds symlinks into `.github/skills/`, which stays the single source of truth — at install time Claude Code dereferences them and copies the real content into its plugin cache.
+
+Releases are versioned in `plugins/webview-legacy-skills/.claude-plugin/plugin.json`; bump `version` there for users to receive updates via `/plugin update`.
+
 ## What Is Included
 
 ### Core Skills
