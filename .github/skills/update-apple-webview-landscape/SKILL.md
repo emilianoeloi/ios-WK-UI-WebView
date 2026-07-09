@@ -28,6 +28,8 @@ Keep repository references current with official changes in Apple WebView and br
 - Explicitly distinguish WKWebView API updates vs browser-engine policy updates
 - Never generalize EU-only policy to global behavior
 - Include at least one source URL for each important claim
+- Stamp every landscape claim with an explicit "as of <month year>" so future refreshes can tell what is stale
+- If official sources do not confirm a change, write `not confirmed` — do not extrapolate from secondary coverage
 
 ## Source Priority
 

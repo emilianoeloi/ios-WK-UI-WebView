@@ -78,7 +78,11 @@ Recommended first prompt:
 				apple-alternative-browser-engines-eu.md
 				wkwebview-modern-capabilities.md
 				webkit-release-monitor.md
+.claude/
+	skills/            # symlinks to ../../.github/skills/* for Claude Code discovery
 ```
+
+Skills follow the [Agent Skills](https://agentskills.io) open standard, so the same `SKILL.md` files work across Copilot, Codex, Claude Code, and other compatible tools. `.github/skills/` is the single source of truth; `.claude/skills/` only holds symlinks.
 
 ## Compatibility With AI Coding Tools
 
@@ -95,7 +99,8 @@ Recommended first prompt:
 
 ### Claude Code
 
-- can import `AGENTS.md` into `CLAUDE.md`
+- skills are auto-discovered from `.claude/skills/`, which mirrors `.github/skills/` via symlinks — each skill is also invocable directly (e.g. `/legacy-webview-analysis`)
+- reads `AGENTS.md` for project facts (build command, conventions, skill index)
 - supports path-scoped rules and persistent memory workflows
 
 ### Gemini CLI
@@ -119,6 +124,16 @@ Reference:
 - WKWebView + UIWebView fallback legacy patterns
 - ObjC-JS bridge contract (`wvjbscheme`, `__WVJB_QUEUE_MESSAGE__`)
 - Real project structure under `ios-WK-UI-Webview/`
+
+## Maintaining These Skills
+
+Skills are maintained like code: versioned, reviewed in PRs, and grounded in observed behavior.
+
+- **Every agent error becomes a permanent rule.** When an agent misbehaves while using a skill, fix the skill, not just the session — today's mistake is tomorrow's anti-example in that skill's `Anti-example` section.
+- **Descriptions are trigger contracts.** The frontmatter `description` is the only text an agent sees before deciding to load a skill. Keep it focused on *when to use*, with concrete triggers.
+- **Keep bodies lean.** Heavy detail belongs in each skill's `references/` folder, loaded on demand, not in `SKILL.md`.
+- **Test with a baseline.** After a meaningful change, run a realistic prompt in a fresh session with the skill available and again with it disabled, and compare. A skill that triggers is not necessarily a skill that works.
+- **Refresh landscape facts** with `update-apple-webview-landscape`, stamping claims with "as of <month year>".
 
 ## Contributing
 
