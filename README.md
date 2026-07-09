@@ -92,10 +92,14 @@ Releases are versioned in `plugins/webview-legacy-skills/.claude-plugin/plugin.j
 				wkwebview-modern-capabilities.md
 				webkit-release-monitor.md
 .claude/
-	skills/            # symlinks to ../../.github/skills/* for Claude Code discovery
+	skills/            # symlinks to ../../.github/skills/* — Claude Code (also read by Cursor and Copilot)
+.agents/
+	skills/            # symlinks to ../../.github/skills/* — Antigravity (also read by Copilot and Cursor)
+.codex/
+	skills/            # symlinks to ../../.github/skills/* — OpenAI Codex
 ```
 
-Skills follow the [Agent Skills](https://agentskills.io) open standard, so the same `SKILL.md` files work across Copilot, Codex, Claude Code, and other compatible tools. `.github/skills/` is the single source of truth; `.claude/skills/` only holds symlinks.
+Skills follow the [Agent Skills](https://agentskills.io) open standard, so the same `SKILL.md` files work across Copilot, Codex, Claude Code, Cursor, Antigravity, and other compatible tools. `.github/skills/` is the single source of truth; the `.claude/`, `.agents/`, and `.codex/` skill directories only hold symlinks.
 
 ## Compatibility With AI Coding Tools
 
@@ -107,14 +111,23 @@ Skills follow the [Agent Skills](https://agentskills.io) open standard, so the s
 
 ### OpenAI Codex
 
-- compatible with AGENTS.md-style repository guidance
-- compatible with skills/subagents workflows
+- skills are auto-discovered from `.codex/skills/`, which mirrors `.github/skills/` via symlinks
+- reads `AGENTS.md` for project facts (build command, conventions, skill index)
 
 ### Claude Code
 
 - skills are auto-discovered from `.claude/skills/`, which mirrors `.github/skills/` via symlinks — each skill is also invocable directly (e.g. `/legacy-webview-analysis`)
 - reads `AGENTS.md` for project facts (build command, conventions, skill index)
 - supports path-scoped rules and persistent memory workflows
+
+### Google Antigravity
+
+- skills are auto-discovered from `.agents/skills/`, which mirrors `.github/skills/` via symlinks
+- semantic triggering matches requests against each skill's frontmatter `description`
+
+### Cursor
+
+- reads `.claude/skills/`, `.codex/skills/`, and `.agents/skills/` in addition to `.cursor/skills/`, so the mirrors above make the skills available with no extra setup
 
 ### Gemini CLI
 
