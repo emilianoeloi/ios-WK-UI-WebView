@@ -1,0 +1,21 @@
+{
+  "name": "apple-webview-legacy",
+  "owner": {
+    "name": "Emiliano Barbosa",
+    "email": "emilianoeloi@gmail.com"
+  },
+  "metadata": {
+    "description": "Skills for maintaining and modernizing Apple WebView legacy codebases (Objective-C, UIWebView/WKWebView era)",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "webview-legacy-skills",
+      "source": "./plugins/webview-legacy-skills",
+      "description": "Apple WebView legacy skill set: historical reference, read-only flow analysis, gated implementation, Apple/WebKit landscape refresh, and concise output mode",
+      "author": {
+        "name": "Emiliano Barbosa"
+      }
+    }
+  ]
+}
